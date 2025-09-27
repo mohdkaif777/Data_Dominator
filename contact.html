@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DataSnap — Contact Us</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/contact.css">
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg-animation"></div>
+  <div class="bg-grid"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo">
+        <div class="logo-icon">📊</div>
+        <div class="logo-text">DataSnap</div>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="features.html" class="nav-link">Features</a></li>
+        <li><a href="data-upload.html" class="nav-link">Upload Data</a></li>
+        <li><a href="visualization.html" class="nav-link">Visualize</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+      </ul>
+
+      <div class="user-menu">
+        <div class="user-avatar" onclick="toggleUserMenu()">U</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <!-- Hero section -->
+    <section class="hero">
+      <h1 class="hero-title">Get in Touch</h1>
+      <p class="hero-subtitle">
+        Have questions? Need help? We're here to support you on your data visualization journey.
+      </p>
+    </section>
+
+    <!-- Contact section -->
+    <section class="contact-section">
+      <div class="contact-container">
+        <!-- Contact form -->
+        <div class="contact-form-container">
+          <h2 class="form-title">Send us a Message</h2>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company (Optional)</label>
+              <input type="text" id="company" name="company">
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject" required>
+                <option value="">Select a subject</option>
+                <option value="general">General Inquiry</option>
+                <option value="support">Technical Support</option>
+                <option value="sales">Sales Question</option>
+                <option value="partnership">Partnership</option>
+                <option value="feedback">Feedback</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" required placeholder="Tell us how we can help you..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Contact info -->
+        <div class="contact-info">
+          <h2 class="info-title">Contact Information</h2>
+          
+          <div class="contact-methods">
+            <div class="contact-method">
+              <div class="method-icon">📧</div>
+              <div class="method-content">
+                <h3>Email</h3>
+                <p>hello@datasnap.com</p>
+                <p>support@datasnap.com</p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="method-icon">📞</div>
+              <div class="method-content">
+                <h3>Phone</h3>
+                <p>+1 (555) 123-4567</p>
+                <p>Mon-Fri 9AM-6PM PST</p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="method-icon">📍</div>
+              <div class="method-content">
+                <h3>Office</h3>
+                <p>123 Data Street</p>
+                <p>San Francisco, CA 94105</p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="method-icon">💬</div>
+              <div class="method-content">
+                <h3>Live Chat</h3>
+                <p>Available 24/7</p>
+                <p>Click the chat icon below</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+              <a href="#" class="social-link">🐦</a>
+              <a href="#" class="social-link">💼</a>
+              <a href="#" class="social-link">📘</a>
+              <a href="#" class="social-link">📷</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ section -->
+    <section class="faq-section">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>How do I get started with DataSnap?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Getting started is easy! Simply sign up for a free account, upload your data files (CSV, PDF, or XLSX), and our AI will automatically clean and prepare your data for visualization. You can then create beautiful charts and graphs with just a few clicks.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>What file formats do you support?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>We support CSV, PDF, and XLSX files. Our AI automatically detects the file type and processes it accordingly. For PDFs, we extract tabular data, while CSV and XLSX files are processed directly.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>Is my data secure?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Absolutely! We use enterprise-grade encryption to protect your data. We're SOC 2 Type II certified and GDPR compliant. Your data is never shared with third parties, and you can delete it at any time.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>Can I export my visualizations?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes! You can export your charts and graphs in multiple formats including PNG, SVG, and PDF. You can also share them via direct links or embed them in presentations and reports.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>Do you offer enterprise plans?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes! We offer custom enterprise solutions with advanced features like team collaboration, custom branding, API access, and dedicated support. Contact our sales team for more information.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/contact.js"></script>
+</body>
+</html>

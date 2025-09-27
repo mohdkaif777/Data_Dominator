@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DataSnap — Transform Data into Stories</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/landing.css">
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg-animation"></div>
+  <div class="bg-grid"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="landing.html" class="logo">
+        <div class="logo-icon">📊</div>
+        <div class="logo-text">DataSnap</div>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="auth.html" class="btn btn-primary">Get Started</a></li>
+      </ul>
+
+      <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <!-- Hero section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Transform Raw Data into Compelling Stories</h1>
+        <p class="hero-subtitle">
+          Upload your CSV, PDF, or XLSX files and create beautiful, interactive visualizations 
+          with AI-powered insights. Make data-driven decisions with ease.
+        </p>
+        <div class="hero-buttons">
+          <a href="auth.html" class="btn btn-primary btn-large">Start Free Trial</a>
+          <a href="#features" class="btn btn-secondary btn-large">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Charts Created</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Active Users</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Uptime</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="chart-preview">
+          <div class="chart-demo" id="chartDemo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features section -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <h2 class="section-title">Powerful Features</h2>
+        <p class="section-subtitle">
+          Everything you need to transform your data into actionable insights
+        </p>
+        
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3 class="feature-title">One-Click Upload & Clean</h3>
+            <p class="feature-description">
+              Upload CSV, PDF, or XLSX files instantly. Our AI automatically cleans and prepares your data for visualization.
+            </p>
+            <ul class="feature-list">
+              <li>Support for multiple file formats</li>
+              <li>Automatic data cleaning</li>
+              <li>Smart column detection</li>
+              <li>Error correction</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3 class="feature-title">Beautiful Interactive Charts</h3>
+            <p class="feature-description">
+              Create stunning visualizations with our comprehensive chart library. From simple bar charts to complex heatmaps.
+            </p>
+            <ul class="feature-list">
+              <li>20+ chart types available</li>
+              <li>Interactive hover effects</li>
+              <li>Customizable themes</li>
+              <li>Real-time updates</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3 class="feature-title">AI Narrator</h3>
+            <p class="feature-description">
+              Get intelligent insights and automated storytelling from your data patterns and trends.
+            </p>
+            <ul class="feature-list">
+              <li>Pattern detection</li>
+              <li>Natural language insights</li>
+              <li>Trend analysis</li>
+              <li>Automated reports</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3 class="feature-title">Custom Styling</h3>
+            <p class="feature-description">
+              Customize every aspect of your visualizations with advanced styling options and brand integration.
+            </p>
+            <ul class="feature-list">
+              <li>Brand color integration</li>
+              <li>Custom fonts</li>
+              <li>Logo support</li>
+              <li>Template library</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3 class="feature-title">Responsive Design</h3>
+            <p class="feature-description">
+              Your visualizations automatically adapt to any screen size, ensuring perfect viewing on all devices.
+            </p>
+            <ul class="feature-list">
+              <li>Mobile-first design</li>
+              <li>Touch-friendly interactions</li>
+              <li>Adaptive layouts</li>
+              <li>Cross-browser support</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3 class="feature-title">Secure & Private</h3>
+            <p class="feature-description">
+              Enterprise-grade security ensures your data is protected with encryption and compliance standards.
+            </p>
+            <ul class="feature-list">
+              <li>End-to-end encryption</li>
+              <li>GDPR compliance</li>
+              <li>Access controls</li>
+              <li>Audit logging</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works section -->
+    <section class="how-it-works">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Upload Your Data</h3>
+              <p>Drag and drop your CSV, PDF, or XLSX files or click to browse. Our system automatically detects the file type and processes it.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>AI Cleans & Analyzes</h3>
+              <p>Our AI automatically cleans your data, removes duplicates, fixes errors, and analyzes patterns to suggest the best visualizations.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Create Visualizations</h3>
+              <p>Choose from 20+ chart types, customize colors and themes, and create beautiful interactive visualizations that tell your data's story.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Share & Export</h3>
+              <p>Export your charts as PNG, SVG, or PDF, share via direct links, or embed in presentations and reports.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-content">
+          <div class="about-text">
+            <h2 class="section-title">About DataSnap</h2>
+            <p class="about-description">
+              We're on a mission to democratize data visualization and make insights accessible to everyone. 
+              From data scientists to business analysts, from startups to enterprise organizations - we believe 
+              that data has the power to transform businesses and drive meaningful change.
+            </p>
+            <p class="about-description">
+              Our platform combines cutting-edge AI technology with intuitive design to create the most 
+              powerful yet easy-to-use data visualization tool available today.
+            </p>
+            <div class="about-stats">
+              <div class="stat">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Enterprise Clients</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Files Processed</div>
+              </div>
+            </div>
+          </div>
+          <div class="about-visual">
+            <div class="team-preview">
+              <div class="team-member">
+                <div class="member-avatar">👨‍💼</div>
+                <div class="member-info">
+                  <h4>Alok Singh</h4>
+                  <p>CEO & Co-Founder</p>
+                </div>
+              </div>
+              <div class="team-member">
+                <div class="member-avatar">👩‍💻</div>
+                <div class="member-info">
+                  <h4>Harshit Singh</h4>
+                  <p>CTO & Co-Founder</p>
+                </div>
+              </div>
+              <div class="team-member">
+                <div class="member-avatar">👨‍🔬</div>
+                <div class="member-info">
+                  <h4>Mohd Kaif</h4>
+                  <p>Head of AI Research</p>
+                </div>
+              </div>
+              <div class="team-member">
+                    <div class="member-avatar">👨‍🔬</div>
+                    <div class="member-info">
+                      <h4>Himanshu Upadhyay</h4>
+                      <p>Head of AI Automation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA section -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">Ready to Transform Your Data?</h2>
+          <p class="cta-description">
+            Join thousands of users who are already creating beautiful visualizations and discovering insights with DataSnap.
+          </p>
+          <div class="cta-buttons">
+            <a href="auth.html" class="btn btn-primary btn-large">Get Started Free</a>
+            <a href="#contact" class="btn btn-secondary btn-large">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-content">
+          <div class="contact-info">
+            <div class="contact-method">
+              <div class="method-icon">📧</div>
+              <div class="method-content">
+                <h3>Email</h3>
+                <p>hello@datasnap.com</p>
+                <p>support@datasnap.com</p>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="method-icon">📞</div>
+              <div class="method-content">
+                <h3>Phone</h3>
+                <p>+91 7770058002</p>
+                <p>Mon-Fri 9AM-6PM PST</p>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="method-icon">📍</div>
+              <div class="method-content">
+                <h3>Office</h3>
+                <p>123 Data Street</p>
+                <p>Maharashtra , Mumbai</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">📊</div>
+            <div class="logo-text">DataSnap</div>
+          </div>
+          <p>Transform your data into compelling stories.</p>
+        </div>
+        <div class="footer-links">
+          <div class="link-group">
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="auth.html">Get Started</a>
+            <a href="#pricing">Pricing</a>
+          </div>
+          <div class="link-group">
+            <h4>Company</h4>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#careers">Careers</a>
+          </div>
+          <div class="link-group">
+            <h4>Support</h4>
+            <a href="#help">Help Center</a>
+            <a href="#docs">Documentation</a>
+            <a href="#status">Status</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 DataSnap. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

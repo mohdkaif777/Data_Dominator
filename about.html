@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DataSnap — About Us</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/about.css">
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg-animation"></div>
+  <div class="bg-grid"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo">
+        <div class="logo-icon">📊</div>
+        <div class="logo-text">DataSnap</div>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="features.html" class="nav-link">Features</a></li>
+        <li><a href="data-upload.html" class="nav-link">Upload Data</a></li>
+        <li><a href="visualization.html" class="nav-link">Visualize</a></li>
+        <li><a href="about.html" class="nav-link active">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="user-menu">
+        <div class="user-avatar" onclick="toggleUserMenu()">U</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <!-- Hero section -->
+    <section class="hero">
+      <h1 class="hero-title">About DataSnap</h1>
+      <p class="hero-subtitle">
+        We're on a mission to democratize data visualization and make insights accessible to everyone.
+      </p>
+    </section>
+
+    <!-- Mission section -->
+    <section class="mission-section">
+      <div class="mission-content">
+        <h2 class="section-title">Our Mission</h2>
+        <p class="mission-text">
+          At DataSnap, we believe that data has the power to transform businesses and drive meaningful change. 
+          Our mission is to make data visualization accessible, intuitive, and powerful for everyone - from 
+          data scientists to business analysts, from startups to enterprise organizations.
+        </p>
+        <p class="mission-text">
+          We're building the future of data storytelling, where complex datasets become compelling narratives 
+          that inspire action and drive results. Every chart, every insight, every story we help create 
+          brings us closer to a world where data-driven decisions are the norm, not the exception.
+        </p>
+      </div>
+    </section>
+
+    <!-- Values section -->
+    <section class="values-section">
+      <h2 class="section-title">Our Values</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <h3 class="value-title">Simplicity</h3>
+          <p class="value-description">
+            We believe powerful tools should be simple to use. Complex data analysis shouldn't require 
+            complex interfaces or extensive training.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon">🚀</div>
+          <h3 class="value-title">Innovation</h3>
+          <p class="value-description">
+            We're constantly pushing the boundaries of what's possible with data visualization, 
+            incorporating the latest AI and machine learning technologies.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h3 class="value-title">Collaboration</h3>
+          <p class="value-description">
+            Great insights come from great teams. We build tools that foster collaboration and 
+            make it easy to share knowledge across organizations.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon">🔒</div>
+          <h3 class="value-title">Trust</h3>
+          <p class="value-description">
+            Your data is your most valuable asset. We're committed to protecting it with 
+            enterprise-grade security and transparent practices.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team section -->
+    <section class="team-section">
+      <h2 class="section-title">Meet Our Team</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-avatar">👨‍💼</div>
+          <h3 class="member-name">Alex Chen</h3>
+          <p class="member-role">CEO & Co-Founder</p>
+          <p class="member-bio">
+            Former data scientist at Google with 10+ years of experience in machine learning 
+            and data visualization. Passionate about making data accessible to everyone.
+          </p>
+        </div>
+
+        <div class="team-member">
+          <div class="member-avatar">👩‍💻</div>
+          <h3 class="member-name">Sarah Johnson</h3>
+          <p class="member-role">CTO & Co-Founder</p>
+          <p class="member-bio">
+            Full-stack engineer and visualization expert. Previously led the frontend team 
+            at Tableau, building interactive dashboards for millions of users.
+          </p>
+        </div>
+
+        <div class="team-member">
+          <div class="member-avatar">👨‍🔬</div>
+          <h3 class="member-name">Dr. Michael Rodriguez</h3>
+          <p class="member-role">Head of AI Research</p>
+          <p class="member-bio">
+            PhD in Computer Science from MIT. Specializes in natural language processing 
+            and automated insight generation. Published researcher in top-tier conferences.
+          </p>
+        </div>
+
+        <div class="team-member">
+          <div class="member-avatar">👩‍🎨</div>
+          <h3 class="member-name">Emma Thompson</h3>
+          <p class="member-role">Head of Design</p>
+          <p class="member-bio">
+            Award-winning UX designer with a focus on data visualization. Former design lead 
+            at Adobe, creating tools that make complex data beautiful and understandable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats section -->
+    <section class="stats-section">
+      <h2 class="section-title">Our Impact</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Active Users</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1M+</div>
+          <div class="stat-label">Charts Created</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Enterprise Clients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">99.9%</div>
+          <div class="stat-label">Uptime</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA section -->
+    <section class="cta-section">
+      <h2 class="cta-title">Ready to Transform Your Data?</h2>
+      <p class="cta-description">
+        Join thousands of users who are already creating beautiful visualizations and discovering insights with DataSnap.
+      </p>
+      <div class="cta-buttons">
+        <a href="data-upload.html" class="btn btn-primary">Get Started Free</a>
+        <a href="contact.html" class="btn btn-secondary">Contact Sales</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/about.js"></script>
+</body>
+</html>

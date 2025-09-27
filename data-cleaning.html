@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DataSnap — Data Cleaning</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/cleaning.css">
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg-animation"></div>
+  <div class="bg-grid"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo">
+        <div class="logo-icon">📊</div>
+        <div class="logo-text">DataSnap</div>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="data-upload.html" class="nav-link">Upload Data</a></li>
+        <li><a href="data-cleaning.html" class="nav-link active">Data Cleaning</a></li>
+        <li><a href="visualization.html" class="nav-link">Visualize</a></li>
+        <li><a href="features.html" class="nav-link">Features</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="user-menu">
+        <div class="user-avatar" onclick="toggleUserMenu()">U</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <!-- Header section -->
+    <section class="cleaning-header">
+      <div class="header-content">
+        <h1 class="page-title">Data Cleaning & Optimization</h1>
+        <p class="page-subtitle">
+          Clean your data automatically with AI-powered algorithms. Remove duplicates, fix formatting, 
+          and optimize your dataset for better analysis.
+        </p>
+      </div>
+    </section>
+
+    <!-- File selection section -->
+    <section class="file-selection-section">
+      <div class="file-selection-container">
+        <h2 class="section-title">Select Data to Clean</h2>
+        
+        <!-- File upload area -->
+        <div class="file-upload-area" id="fileUploadArea">
+          <div class="upload-icon">📁</div>
+          <h3 class="upload-title">Upload or Select Data File</h3>
+          <p class="upload-subtitle">Drag & drop your file here or click to browse</p>
+          <div class="supported-formats">
+            <span class="format-tag">CSV</span>
+            <span class="format-tag">XLSX</span>
+            <span class="format-tag">JSON</span>
+          </div>
+          <input type="file" id="fileInput" accept=".csv,.xlsx,.json" style="display: none;">
+        </div>
+
+        <!-- Or select from existing files -->
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <div class="existing-files">
+          <h3>Select from Recent Files</h3>
+          <div class="file-list" id="recentFilesList">
+            <div class="file-item" onclick="selectFile('sales_data.csv', 1024)">
+              <div class="file-icon">📊</div>
+              <div class="file-info">
+                <div class="file-name">sales_data.csv</div>
+                <div class="file-details">1,200 rows • 15 columns • 1.2 MB</div>
+              </div>
+              <div class="file-status">Ready</div>
+            </div>
+            <div class="file-item" onclick="selectFile('customer_data.xlsx', 2048)">
+              <div class="file-icon">👥</div>
+              <div class="file-info">
+                <div class="file-name">customer_data.xlsx</div>
+                <div class="file-details">2,500 rows • 12 columns • 2.1 MB</div>
+              </div>
+              <div class="file-status">Ready</div>
+            </div>
+            <div class="file-item" onclick="selectFile('financial_report.json', 512)">
+              <div class="file-icon">💰</div>
+              <div class="file-info">
+                <div class="file-name">financial_report.json</div>
+                <div class="file-details">800 rows • 8 columns • 512 KB</div>
+              </div>
+              <div class="file-status">Ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cleaning options section -->
+    <section class="cleaning-options-section" id="cleaningOptions" style="display: none;">
+      <div class="options-container">
+        <h2 class="section-title">Cleaning Options</h2>
+        
+        <div class="options-grid">
+          <div class="option-card">
+            <div class="option-header">
+              <input type="checkbox" id="removeDuplicates" checked>
+              <label for="removeDuplicates" class="option-label">
+                <div class="option-icon">🔄</div>
+                <div class="option-content">
+                  <h3>Remove Duplicates</h3>
+                  <p>Eliminate duplicate rows based on selected columns</p>
+                </div>
+              </label>
+            </div>
+            <div class="option-settings">
+              <div class="setting-group">
+                <label>Duplicate Detection Method:</label>
+                <select id="duplicateMethod">
+                  <option value="all">All Columns</option>
+                  <option value="selected">Selected Columns</option>
+                  <option value="key">Key Columns Only</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-card">
+            <div class="option-header">
+              <input type="checkbox" id="removeBlanks" checked>
+              <label for="removeBlanks" class="option-label">
+                <div class="option-icon">🧹</div>
+                <div class="option-content">
+                  <h3>Clean Blank Spaces</h3>
+                  <p>Remove empty cells, trim whitespace, and fix formatting</p>
+                </div>
+              </label>
+            </div>
+            <div class="option-settings">
+              <div class="setting-group">
+                <label>Blank Space Handling:</label>
+                <div class="checkbox-group">
+                  <label><input type="checkbox" checked> Trim whitespace</label>
+                  <label><input type="checkbox" checked> Remove empty rows</label>
+                  <label><input type="checkbox"> Remove empty columns</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-card">
+            <div class="option-header">
+              <input type="checkbox" id="standardizeFormat" checked>
+              <label for="standardizeFormat" class="option-label">
+                <div class="option-icon">📐</div>
+                <div class="option-content">
+                  <h3>Standardize Format</h3>
+                  <p>Fix data types, date formats, and inconsistent values</p>
+                </div>
+              </label>
+            </div>
+            <div class="option-settings">
+              <div class="setting-group">
+                <label>Format Standardization:</label>
+                <div class="checkbox-group">
+                  <label><input type="checkbox" checked> Fix date formats</label>
+                  <label><input type="checkbox" checked> Standardize text case</label>
+                  <label><input type="checkbox"> Fix number formats</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-card">
+            <div class="option-header">
+              <input type="checkbox" id="optimizeSize">
+              <label for="optimizeSize" class="option-label">
+                <div class="option-icon">⚡</div>
+                <div class="option-content">
+                  <h3>Optimize File Size</h3>
+                  <p>Compress data and remove unnecessary information</p>
+                </div>
+              </label>
+            </div>
+            <div class="option-settings">
+              <div class="setting-group">
+                <label>Optimization Level:</label>
+                <select id="optimizationLevel">
+                  <option value="light">Light (Basic cleanup)</option>
+                  <option value="medium" selected>Medium (Recommended)</option>
+                  <option value="aggressive">Aggressive (Maximum compression)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-secondary" onclick="previewCleaning()">Preview Changes</button>
+          <button class="btn btn-primary" onclick="startCleaning()">Start Cleaning</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cleaning progress section -->
+    <section class="cleaning-progress-section" id="cleaningProgress" style="display: none;">
+      <div class="progress-container">
+        <h2 class="section-title">Cleaning in Progress</h2>
+        
+        <div class="progress-overview">
+          <div class="progress-stats">
+            <div class="stat-item">
+              <div class="stat-number" id="originalSize">0</div>
+              <div class="stat-label">Original Size</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="currentSize">0</div>
+              <div class="stat-label">Current Size</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="reductionPercent">0%</div>
+              <div class="stat-label">Size Reduction</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-details">
+          <div class="progress-step" id="step1">
+            <div class="step-icon">📊</div>
+            <div class="step-content">
+              <h3>Analyzing Data Structure</h3>
+              <p>Scanning columns and identifying data types...</p>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+
+          <div class="progress-step" id="step2">
+            <div class="step-icon">🔄</div>
+            <div class="step-content">
+              <h3>Removing Duplicates</h3>
+              <p>Identifying and removing duplicate entries...</p>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+
+          <div class="progress-step" id="step3">
+            <div class="step-icon">🧹</div>
+            <div class="step-content">
+              <h3>Cleaning Blank Spaces</h3>
+              <p>Trimming whitespace and removing empty cells...</p>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+
+          <div class="progress-step" id="step4">
+            <div class="step-icon">📐</div>
+            <div class="step-content">
+              <h3>Standardizing Format</h3>
+              <p>Fixing data types and formatting inconsistencies...</p>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+
+          <div class="progress-step" id="step5">
+            <div class="step-icon">⚡</div>
+            <div class="step-content">
+              <h3>Optimizing File Size</h3>
+              <p>Compressing data and optimizing structure...</p>
+            </div>
+            <div class="step-status">⏳</div>
+          </div>
+        </div>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0% Complete</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results section -->
+    <section class="cleaning-results-section" id="cleaningResults" style="display: none;">
+      <div class="results-container">
+        <h2 class="section-title">Cleaning Complete!</h2>
+        
+        <div class="results-summary">
+          <div class="summary-card">
+            <div class="summary-icon">📊</div>
+            <div class="summary-content">
+              <h3>Data Quality Improved</h3>
+              <p>Your dataset has been successfully cleaned and optimized</p>
+            </div>
+          </div>
+
+          <div class="summary-stats">
+            <div class="stat-card">
+              <div class="stat-number" id="finalOriginalSize">0</div>
+              <div class="stat-label">Original Size</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="finalCleanedSize">0</div>
+              <div class="stat-label">Cleaned Size</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="finalReduction">0%</div>
+              <div class="stat-label">Size Reduction</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="duplicatesRemoved">0</div>
+              <div class="stat-label">Duplicates Removed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cleaning-details">
+          <h3>Cleaning Summary</h3>
+          <div class="details-list" id="cleaningDetailsList">
+            <!-- Details will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-secondary" onclick="downloadCleanedData()">Download Cleaned Data</button>
+          <button class="btn btn-primary" onclick="proceedToVisualization()">Create Visualizations</button>
+          <button class="btn btn-outline" onclick="cleanAnotherFile()">Clean Another File</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/cleaning.js"></script>
+</body>
+</html>

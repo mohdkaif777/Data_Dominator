@@ -1,0 +1,36 @@
+{
+  "name": "datasnap",
+  "version": "1.0.0",
+  "description": "A modern data visualization platform for transforming raw data into beautiful, interactive charts and compelling data stories.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -o",
+    "dev": "npx live-server --port=8000 --open=/index.html",
+    "build": "echo 'No build process needed for static site'",
+    "deploy": "echo 'Deploy to your preferred static hosting service'"
+  },
+  "keywords": [
+    "data-visualization",
+    "charts",
+    "dashboard",
+    "analytics",
+    "data-storytelling",
+    "interactive",
+    "responsive",
+    "modern"
+  ],
+  "author": "DataSnap Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/datasnap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/datasnap/issues"
+  },
+  "homepage": "https://yourusername.github.io/datasnap"
+}

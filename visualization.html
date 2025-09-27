@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DataSnap — Visualize Data</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/visualization.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg-animation"></div>
+  <div class="bg-grid"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo">
+        <div class="logo-icon">📊</div>
+        <div class="logo-text">DataSnap</div>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="features.html" class="nav-link">Features</a></li>
+        <li><a href="data-upload.html" class="nav-link">Upload Data</a></li>
+        <li><a href="visualization.html" class="nav-link active">Visualize</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="user-menu">
+        <div class="user-avatar" onclick="toggleUserMenu()">U</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <!-- Hero section -->
+    <section class="hero">
+      <h1 class="hero-title">Data Visualization</h1>
+      <p class="hero-subtitle">
+        Create stunning, interactive visualizations and discover insights with AI-powered storytelling.
+      </p>
+    </section>
+
+    <!-- Controls section -->
+    <section class="controls-section">
+      <div class="controls-container">
+        <div class="chart-type-selector">
+          <h3>Chart Type</h3>
+          <div class="chart-types">
+            <button class="chart-type-btn active" data-type="bar">📊 Bar Chart</button>
+            <button class="chart-type-btn" data-type="line">📈 Line Chart</button>
+            <button class="chart-type-btn" data-type="pie">🥧 Pie Chart</button>
+            <button class="chart-type-btn" data-type="doughnut">🍩 Doughnut</button>
+            <button class="chart-type-btn" data-type="scatter">⚪ Scatter Plot</button>
+            <button class="chart-type-btn" data-type="radar">🕸️ Radar Chart</button>
+          </div>
+        </div>
+
+        <div class="data-controls">
+          <h3>Data Settings</h3>
+          <div class="control-group">
+            <label>X-Axis Column</label>
+            <select id="xAxisSelect" class="control-select">
+              <option value="month">Month</option>
+              <option value="category">Category</option>
+              <option value="region">Region</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Y-Axis Column</label>
+            <select id="yAxisSelect" class="control-select">
+              <option value="sales">Sales</option>
+              <option value="revenue">Revenue</option>
+              <option value="profit">Profit</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Color Scheme</label>
+            <select id="colorScheme" class="control-select">
+              <option value="default">Default</option>
+              <option value="rainbow">Rainbow</option>
+              <option value="monochrome">Monochrome</option>
+              <option value="pastel">Pastel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ai-controls">
+          <h3>AI Narrator</h3>
+          <button class="btn btn-primary" onclick="generateAIInsights()">
+            🤖 Generate Insights
+          </button>
+          <button class="btn btn-secondary" onclick="toggleAIPanel()">
+            📝 AI Story
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualization area -->
+    <section class="visualization-area">
+      <div class="chart-container">
+        <canvas id="mainChart"></canvas>
+      </div>
+      
+      <div class="chart-info">
+        <h3 id="chartTitle">Sales Performance by Month</h3>
+        <p id="chartDescription">Interactive visualization showing monthly sales trends and performance metrics.</p>
+      </div>
+    </section>
+
+    <!-- AI Insights Panel -->
+    <section class="ai-panel" id="aiPanel" style="display: none;">
+      <div class="ai-panel-header">
+        <h3>🤖 AI Insights & Storytelling</h3>
+        <button class="close-btn" onclick="toggleAIPanel()">×</button>
+      </div>
+      <div class="ai-content">
+        <div class="insights-section">
+          <h4>Key Insights</h4>
+          <ul class="insights-list" id="insightsList">
+            <li>Sales increased by 23% compared to last quarter</li>
+            <li>Peak performance observed in December with 45% growth</li>
+            <li>Regional variations show 15% difference between top and bottom performers</li>
+            <li>Product category 'Electronics' leads with 35% of total sales</li>
+          </ul>
+        </div>
+        
+        <div class="story-section">
+          <h4>Data Story</h4>
+          <div class="story-content" id="storyContent">
+            <p>Your data tells a compelling story of growth and opportunity. The visualization reveals a strong upward trend in sales performance, with particularly impressive results in the final quarter. The December spike suggests successful holiday marketing campaigns and strong consumer demand.</p>
+            
+            <p>Regional analysis shows interesting patterns that could inform future strategy. The top-performing regions demonstrate consistent growth, while others present opportunities for targeted improvement initiatives.</p>
+            
+            <p>Product category performance indicates a clear market preference for electronics, suggesting potential for expansion in this segment or strategic focus on other categories to balance the portfolio.</p>
+          </div>
+        </div>
+
+        <div class="recommendations-section">
+          <h4>Recommendations</h4>
+          <div class="recommendations-list">
+            <div class="recommendation-item">
+              <div class="rec-icon">📈</div>
+              <div class="rec-content">
+                <strong>Scale Successful Strategies</strong>
+                <p>Apply December marketing tactics to other months to maintain growth momentum.</p>
+              </div>
+            </div>
+            <div class="recommendation-item">
+              <div class="rec-icon">🎯</div>
+              <div class="rec-content">
+                <strong>Focus on Underperforming Regions</strong>
+                <p>Investigate and address factors limiting growth in lower-performing areas.</p>
+              </div>
+            </div>
+            <div class="recommendation-item">
+              <div class="rec-icon">⚡</div>
+              <div class="rec-content">
+                <strong>Diversify Product Portfolio</strong>
+                <p>Develop strategies to boost performance in non-electronics categories.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Export section -->
+    <section class="export-section">
+      <h3>Export & Share</h3>
+      <div class="export-buttons">
+        <button class="btn btn-secondary" onclick="exportChart('png')">📷 Export PNG</button>
+        <button class="btn btn-secondary" onclick="exportChart('svg')">🎨 Export SVG</button>
+        <button class="btn btn-secondary" onclick="exportChart('pdf')">📄 Export PDF</button>
+        <button class="btn btn-primary" onclick="shareChart()">🔗 Share Link</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/visualization.js"></script>
+</body>
+</html>

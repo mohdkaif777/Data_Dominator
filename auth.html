@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DataSnap — Sign In / Sign Up</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/auth.css">
+</head>
+
+<body>
+  <!-- Loading screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Initializing DataSnap...</div>
+  </div>
+
+  <!-- Animated background -->
+  <div class="bg-animation"></div>
+  <div class="bg-grid"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+
+  <!-- Floating particles -->
+  <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+  <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+  <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+  <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+  <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+  <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+  <div class="particle" style="left: 70%; animation-delay: 1.5s;"></div>
+  <div class="particle" style="left: 80%; animation-delay: 3.5s;"></div>
+  <div class="particle" style="left: 90%; animation-delay: 2.5s;"></div>
+
+  <div class="container">
+    <!-- Left side - Branding -->
+    <div class="brand-section">
+      <div class="brand-logo">
+        <div class="logo-icon">📊</div>
+        <div>
+          <h1 class="brand-title">DataSnap</h1>
+        </div>
+      </div>
+      
+      <p class="brand-subtitle">
+        Transform raw data into beautiful, interactive visualizations. 
+        Discover insights, create stunning charts, and make data-driven decisions with ease.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">📈</div>
+          <span>Interactive Charts & Graphs</span>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🎨</div>
+          <span>Beautiful Data Visualizations</span>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <span>One-Click Upload & Clean</span>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🤖</div>
+          <span>AI-Powered Storytelling</span>
+        </div>
+      </div>
+
+      <div class="back-to-home">
+        <a href="landing.html" class="back-link">← Back to Home</a>
+      </div>
+    </div>
+
+    <!-- Right side - Authentication -->
+    <div class="auth-section">
+      <div class="auth-header">
+        <div class="auth-tabs">
+          <div class="auth-tab active" data-tab="signin">Sign In</div>
+          <div class="auth-tab" data-tab="signup">Create Account</div>
+        </div>
+      </div>
+
+      <div class="auth-forms">
+        <!-- Sign In Form -->
+        <form class="auth-form active" id="signinForm">
+          <div class="form-message" id="signinMessage"></div>
+
+          <div class="form-group">
+            <div class="input-icon">📧</div>
+            <input type="email" class="form-input" id="signinEmail" placeholder="Email address" required>
+          </div>
+
+          <div class="form-group">
+            <div class="input-icon">🔒</div>
+            <input type="password" class="form-input" id="signinPassword" placeholder="Password" required>
+            <div class="password-toggle" data-target="signinPassword">👁️</div>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-container">
+              <input type="checkbox" id="rememberMe">
+              <span class="checkmark"></span>
+              Remember me
+            </label>
+            <a href="#" class="forgot-password">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="form-button" id="signinBtn">
+            <span class="btn-text">Sign In</span>
+          </button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form class="auth-form" id="signupForm">
+          <div class="form-message" id="signupMessage"></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <div class="input-icon">👤</div>
+              <input type="text" class="form-input" id="signupFirstName" placeholder="First name" required>
+            </div>
+            <div class="form-group">
+              <div class="input-icon">👤</div>
+              <input type="text" class="form-input" id="signupLastName" placeholder="Last name" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-icon">🏷️</div>
+            <input type="text" class="form-input" id="signupUsername" placeholder="Username" required>
+          </div>
+
+          <div class="form-group">
+            <div class="input-icon">📧</div>
+            <input type="email" class="form-input" id="signupEmail" placeholder="Email address" required>
+          </div>
+
+          <div class="form-group">
+            <div class="input-icon">🔒</div>
+            <input type="password" class="form-input" id="signupPassword" placeholder="Create password" required>
+            <div class="password-toggle" data-target="signupPassword">👁️</div>
+            <div class="strength-meter" id="strengthMeter">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <div class="strength-text" id="strengthText">Password strength</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <div class="input-icon">🏢</div>
+              <input type="text" class="form-input" id="signupCompany" placeholder="Company (optional)">
+            </div>
+            <div class="form-group">
+              <div class="input-icon">💼</div>
+              <select class="form-input" id="signupRole" style="padding-left: 3rem;">
+                <option value="">Select role</option>
+                <option value="analyst">Data Analyst</option>
+                <option value="scientist">Data Scientist</option>
+                <option value="engineer">Data Engineer</option>
+                <option value="manager">Manager</option>
+                <option value="student">Student</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-container">
+              <input type="checkbox" id="agreeTerms" required>
+              <span class="checkmark"></span>
+              I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+            </label>
+          </div>
+
+          <button type="submit" class="form-button" id="signupBtn">
+            <span class="btn-text">Create Account</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="form-footer">
+        <div class="demo-access">
+          <p><strong>Try DataSnap instantly:</strong></p>
+          <div class="demo-credentials" id="demoCredentials">
+            demo@datasnap.com : demo123
+          </div>
+        </div>
+
+        <div class="divider">OR</div>
+
+        <div class="footer-link">
+          <a href="dashboard.html" id="guestAccess">Continue as guest</a> to explore our features
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

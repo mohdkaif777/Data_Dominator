@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DataSnap — Upload Data</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/upload.css">
+</head>
+
+<body>
+  <!-- Animated background -->
+  <div class="bg-animation"></div>
+  <div class="bg-grid"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+  <div class="chart-float"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="dashboard.html" class="logo">
+        <div class="logo-icon">📊</div>
+        <div class="logo-text">DataSnap</div>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="features.html" class="nav-link">Features</a></li>
+        <li><a href="data-upload.html" class="nav-link active">Upload Data</a></li>
+        <li><a href="visualization.html" class="nav-link">Visualize</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="user-menu">
+        <div class="user-avatar" onclick="toggleUserMenu()">U</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <!-- Hero section -->
+    <section class="hero">
+      <h1 class="hero-title">Upload Your Data</h1>
+      <p class="hero-subtitle">
+        Transform your CSV, PDF, or XLSX files into beautiful visualizations with our one-click upload and AI-powered data cleaning.
+      </p>
+    </section>
+
+    <!-- Upload section -->
+    <section class="upload-section">
+      <div class="upload-container">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📁</div>
+          <h3 class="upload-title">Drag & Drop Your Files Here</h3>
+          <p class="upload-subtitle">or click to browse files</p>
+          <div class="supported-formats">
+            <span class="format-tag">CSV</span>
+            <span class="format-tag">PDF</span>
+            <span class="format-tag">XLSX</span>
+          </div>
+          <input type="file" id="fileInput" multiple accept=".csv,.pdf,.xlsx" style="display: none;">
+        </div>
+
+        <div class="upload-progress" id="uploadProgress" style="display: none;">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">Uploading...</div>
+        </div>
+
+        <div class="upload-results" id="uploadResults" style="display: none;">
+          <h3 class="results-title">Upload Complete!</h3>
+          <div class="file-list" id="fileList"></div>
+          <div class="action-buttons">
+            <button class="btn btn-primary" onclick="processData()">Process Data</button>
+            <button class="btn btn-secondary" onclick="resetUpload()">Upload More</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features section -->
+    <section class="features-section">
+      <h2 class="section-title">What Happens Next?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🧹</div>
+          <h3 class="feature-title">Auto Data Cleaning</h3>
+          <p class="feature-description">
+            Our AI automatically detects and fixes common data issues like missing values, duplicates, and formatting errors.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3 class="feature-title">Smart Analysis</h3>
+          <p class="feature-description">
+            We analyze your data structure and suggest the best visualization types for your specific dataset.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3 class="feature-title">Instant Visualization</h3>
+          <p class="feature-description">
+            Create beautiful charts and graphs in seconds with our intelligent chart recommendation engine.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample data section -->
+    <section class="sample-section">
+      <h2 class="section-title">Try with Sample Data</h2>
+      <div class="sample-grid">
+        <div class="sample-card" onclick="loadSampleData('sales')">
+          <div class="sample-icon">💰</div>
+          <h3 class="sample-title">Sales Data</h3>
+          <p class="sample-description">Monthly sales performance with regions and products</p>
+          <div class="sample-stats">
+            <span>1,200 rows</span>
+            <span>•</span>
+            <span>12 columns</span>
+          </div>
+        </div>
+
+        <div class="sample-card" onclick="loadSampleData('financial')">
+          <div class="sample-icon">📈</div>
+          <h3 class="sample-title">Financial Data</h3>
+          <p class="sample-description">Quarterly financial metrics and KPIs</p>
+          <div class="sample-stats">
+            <span>800 rows</span>
+            <span>•</span>
+            <span>15 columns</span>
+          </div>
+        </div>
+
+        <div class="sample-card" onclick="loadSampleData('marketing')">
+          <div class="sample-icon">📱</div>
+          <h3 class="sample-title">Marketing Data</h3>
+          <p class="sample-description">Campaign performance and user engagement metrics</p>
+          <div class="sample-stats">
+            <span>2,500 rows</span>
+            <span>•</span>
+            <span>8 columns</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/upload.js"></script>
+</body>
+</html>
